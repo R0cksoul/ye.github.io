@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>预约登记</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <h1>预约登记（免服务器）</h1>
+        <p class="hint">
+          纯前端本地存储，可直接打开本文件或静态托管；数据保存在浏览器本地，可导出 CSV。
+        </p>
+        <div id="qr-wrap" class="qr-wrap">
+          <p class="hint">扫码打开本页（需先把页面托管到可访问的 URL）</p>
+          <canvas id="qr-canvas" aria-label="页面二维码"></canvas>
+          <p class="qr-url" id="qr-url"></p>
+        </div>
+        <form id="booking-form">
+          <label>
+            姓名*
+            <input type="text" name="name" placeholder="请输入姓名" required />
+          </label>
+          <label>
+            住址
+            <input type="text" name="address" placeholder="例如：XX路XX号" />
+          </label>
+          <label>
+            电话*
+            <input type="tel" name="phone" placeholder="请输入手机号" required />
+          </label>
+          <label>
+            预约时间*
+            <input type="datetime-local" name="apptTime" required />
+          </label>
+          <label>
+            预约金额*（元）
+            <input type="number" name="amount" min="0" step="0.01" required />
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="isNewCustomer" />
+            是否新客
+          </label>
+          <button type="submit">提交登记</button>
+          <p id="message" class="message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="header-row">
+          <h2>登记记录</h2>
+          <div class="action-group">
+            <button id="refresh-btn" type="button" class="ghost">刷新</button>
+            <button id="export-btn" type="button" class="ghost">导出 CSV</button>
+            <button id="clear-btn" type="button" class="ghost danger">清空</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>姓名</th>
+                <th>电话</th>
+                <th>预约时间</th>
+                <th>金额</th>
+                <th>新客</th>
+                <th>创建时间</th>
+              </tr>
+            </thead>
+            <tbody id="records-body">
+              <tr>
+                <td colspan="6" class="placeholder">暂无记录</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
+

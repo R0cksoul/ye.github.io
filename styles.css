@@ -1,0 +1,182 @@
+:root {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #1f2933;
+  background: #f3f5f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+h1,
+h2 {
+  margin: 0 0 8px;
+}
+
+.hint {
+  margin: 0 0 12px;
+  color: #52606d;
+  font-size: 14px;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  color: #243b53;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="datetime-local"],
+input[type="number"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d9e2ec;
+  background: #f8fafc;
+}
+
+input:focus {
+  outline: 2px solid #4c6fff;
+  background: #fff;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+button {
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4c6fff, #7c3aed);
+  color: #fff;
+  font-weight: 700;
+}
+
+button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+.ghost {
+  border: 1px solid #d9e2ec;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.ghost.danger {
+  border-color: #f8d7da;
+  color: #c81e1e;
+}
+
+.qr-wrap {
+  margin: 8px 0 16px;
+  padding: 12px;
+  border: 1px dashed #d9e2ec;
+  border-radius: 10px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+#qr-canvas {
+  width: 180px;
+  height: 180px;
+}
+
+.qr-url {
+  margin: 0;
+  color: #52606d;
+  word-break: break-all;
+  font-size: 14px;
+}
+
+.message {
+  min-height: 20px;
+  margin: 0;
+  font-size: 14px;
+  color: #0b7a0b;
+}
+
+.message.error {
+  color: #c81e1e;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.action-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #e4e7eb;
+  white-space: nowrap;
+}
+
+th {
+  color: #52606d;
+  font-weight: 700;
+  background: #f8fafc;
+}
+
+.placeholder {
+  text-align: center;
+  color: #9fb3c8;
+}
+
