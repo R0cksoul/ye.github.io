@@ -9,9 +9,9 @@
   <body>
     <main class="page">
       <section class="card">
-        <h1>预约登记（免服务器）</h1>
+        <h1>预约登记</h1>
         <p class="hint">
-          纯前端本地存储，可直接打开本文件或静态托管；数据保存在浏览器本地，可导出 CSV。
+          请填写以下信息完成预约登记，提交后数据将安全保存到后台。
         </p>
         <div id="qr-wrap" class="qr-wrap">
           <p class="hint">扫码打开本页（需先把页面托管到可访问的 URL）</p>
@@ -47,38 +47,9 @@
           <p id="message" class="message" aria-live="polite"></p>
         </form>
       </section>
-
-      <section class="card">
-        <div class="header-row">
-          <h2>登记记录</h2>
-          <div class="action-group">
-            <button id="refresh-btn" type="button" class="ghost">刷新</button>
-            <button id="export-btn" type="button" class="ghost">导出 CSV</button>
-            <button id="clear-btn" type="button" class="ghost danger">清空</button>
-          </div>
-        </div>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>姓名</th>
-                <th>电话</th>
-                <th>预约时间</th>
-                <th>金额</th>
-                <th>新客</th>
-                <th>创建时间</th>
-              </tr>
-            </thead>
-            <tbody id="records-body">
-              <tr>
-                <td colspan="6" class="placeholder">暂无记录</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="./config.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>
